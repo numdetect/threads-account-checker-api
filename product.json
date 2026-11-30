@@ -1,0 +1,57 @@
+{
+  "name": "Threads Account Checker API",
+  "brand": "NumDetect",
+  "repository": "numdetect/threads-account-checker-api",
+  "description": "Threads account checks by phone number or email address: real-time single checks and mixed-country bulk jobs.",
+  "official_site": "https://numdetect.com",
+  "canonical_docs": "https://numdetect.com/docs/",
+  "base_url": "https://api.numdetect.com",
+  "auth": {
+    "type": "bearer",
+    "header": "Authorization",
+    "env": "NUMDETECT_API_KEY"
+  },
+  "endpoints": {
+    "products": {
+      "method": "GET",
+      "path": "/api/v1/products"
+    },
+    "single": {
+      "method": "POST",
+      "path": "/api/v1/checks"
+    },
+    "bulk_submit": {
+      "method": "POST",
+      "path": "/api/v1/bulk-jobs"
+    },
+    "bulk_status": {
+      "method": "GET",
+      "path": "/api/v1/bulk-jobs/{id}"
+    },
+    "balance": {
+      "method": "GET",
+      "path": "/api/v1/balance"
+    }
+  },
+  "products": [
+    {
+      "code": "threads",
+      "name": "Threads",
+      "input": "phone",
+      "single": true,
+      "landing_page": "https://numdetect.com/products/threads/",
+      "fields": [
+        {
+          "name": "registered",
+          "type": "boolean"
+        }
+      ],
+      "bulk": {
+        "bulk_minimum": 500
+      }
+    }
+  ],
+  "pricing_url": "https://numdetect.com/pricing/",
+  "license": "MIT",
+  "last_reviewed": "2026-11-30"
+}
